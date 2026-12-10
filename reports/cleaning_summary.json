@@ -1,0 +1,87 @@
+{
+  "per_day_stats": {
+    "Monday": {
+      "initial_rows": 371749,
+      "attempted_removed": 0,
+      "nan_inf_removed": 60,
+      "negative_removed": 0,
+      "overflow_removed": 0,
+      "remaining_rows": 371689
+    },
+    "Tuesday": {
+      "initial_rows": 322003,
+      "attempted_removed": 19,
+      "nan_inf_removed": 23,
+      "negative_removed": 0,
+      "overflow_removed": 0,
+      "remaining_rows": 321961
+    },
+    "Wednesday": {
+      "initial_rows": 496779,
+      "attempted_removed": 5773,
+      "nan_inf_removed": 30,
+      "negative_removed": 0,
+      "overflow_removed": 0,
+      "remaining_rows": 490976
+    },
+    "Thursday": {
+      "initial_rows": 362368,
+      "attempted_removed": 1882,
+      "nan_inf_removed": 291,
+      "negative_removed": 0,
+      "overflow_removed": 0,
+      "remaining_rows": 360195
+    },
+    "Friday": {
+      "initial_rows": 547915,
+      "attempted_removed": 1470,
+      "nan_inf_removed": 348,
+      "negative_removed": 31,
+      "overflow_removed": 0,
+      "remaining_rows": 546066
+    }
+  },
+  "dropped_identifier_cols": [
+    "Flow ID",
+    "Src IP",
+    "Dst IP",
+    "Src Port"
+  ],
+  "dropped_constant_cols": [],
+  "remaining_feature_count": 78,
+  "duplicates_removed": 263017,
+  "final_rows": 1827870,
+  "date_range": {
+    "start": "2017-07-03 13:55:58",
+    "end": "2017-07-07 22:02:40"
+  },
+  "parquet_size_mb": 218.11,
+  "attack_family_counts": {
+    "BENIGN": 1467208,
+    "DoS": 171363,
+    "DDoS": 95123,
+    "PortScan": 86252,
+    "Brute Force": 6953,
+    "Bot": 738,
+    "Web Attack": 190,
+    "Infiltration": 32,
+    "Heartbleed": 11
+  },
+  "raw_label_counts": {
+    "BENIGN": 1467208,
+    "DoS Hulk": 158469,
+    "DDoS": 95123,
+    "PortScan": 86252,
+    "DoS GoldenEye": 7567,
+    "FTP-Patator": 3973,
+    "DoS slowloris": 3596,
+    "SSH-Patator": 2980,
+    "DoS Slowhttptest": 1731,
+    "Bot": 738,
+    "Web Attack - Brute Force": 151,
+    "Infiltration": 32,
+    "Web Attack - XSS": 27,
+    "Web Attack - Sql Injection": 12,
+    "Heartbleed": 11
+  }
+}
