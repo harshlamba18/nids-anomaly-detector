@@ -1,0 +1,375 @@
+{
+  "analyzed_split": "train.parquet",
+  "train_rows": 1278955,
+  "feature_count": 78,
+  "top_10_most_skewed_features": [
+    {
+      "feature": "Total Length of Fwd Packet",
+      "min": 0.0,
+      "median": 88.0,
+      "iqr": 357.0,
+      "max": 12870252.0,
+      "skewness": 955.44,
+      "zero_pct": 9.33
+    },
+    {
+      "feature": "Fwd Act Data Pkts",
+      "min": 0.0,
+      "median": 1.0,
+      "iqr": 2.0,
+      "max": 9130.0,
+      "skewness": 519.21,
+      "zero_pct": 23.51
+    },
+    {
+      "feature": "Bwd Bytes/Bulk Avg",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 0.0,
+      "max": 156761876.0,
+      "skewness": 329.61,
+      "zero_pct": 83.92
+    },
+    {
+      "feature": "Subflow Bwd Packets",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 0.0,
+      "max": 1.0,
+      "skewness": 313.65,
+      "zero_pct": 100.0
+    },
+    {
+      "feature": "Bwd Packet/Bulk Avg",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 0.0,
+      "max": 58270.0,
+      "skewness": 305.3,
+      "zero_pct": 83.92
+    },
+    {
+      "feature": "Fwd URG Flags",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 0.0,
+      "max": 16.0,
+      "skewness": 294.83,
+      "zero_pct": 100.0
+    },
+    {
+      "feature": "URG Flag Count",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 0.0,
+      "max": 16.0,
+      "skewness": 294.83,
+      "zero_pct": 100.0
+    },
+    {
+      "feature": "Bwd PSH Flags",
+      "min": 0.0,
+      "median": 0.0,
+      "iqr": 1.0,
+      "max": 9761.0,
+      "skewness": 166.27,
+      "zero_pct": 57.25
+    },
+    {
+      "feature": "Total Bwd packets",
+      "min": 0.0,
+      "median": 2.0,
+      "iqr": 5.0,
+      "max": 291922.0,
+      "skewness": 164.67,
+      "zero_pct": 1.05
+    },
+    {
+      "feature": "ACK Flag Count",
+      "min": 0.0,
+      "median": 1.0,
+      "iqr": 14.0,
+      "max": 511681.0,
+      "skewness": 164.56,
+      "zero_pct": 47.53
+    }
+  ],
+  "top_15_attack_correlated_features": [
+    {
+      "feature": "Bwd Packet Length Std",
+      "pearson_corr_is_attack": 0.7041,
+      "abs_corr": 0.7041
+    },
+    {
+      "feature": "Packet Length Std",
+      "pearson_corr_is_attack": 0.7014,
+      "abs_corr": 0.7014
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "pearson_corr_is_attack": 0.697,
+      "abs_corr": 0.697
+    },
+    {
+      "feature": "Bwd Segment Size Avg",
+      "pearson_corr_is_attack": 0.697,
+      "abs_corr": 0.697
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "pearson_corr_is_attack": 0.6854,
+      "abs_corr": 0.6854
+    },
+    {
+      "feature": "Packet Length Variance",
+      "pearson_corr_is_attack": 0.68,
+      "abs_corr": 0.68
+    },
+    {
+      "feature": "Packet Length Max",
+      "pearson_corr_is_attack": 0.6738,
+      "abs_corr": 0.6738
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "pearson_corr_is_attack": 0.6538,
+      "abs_corr": 0.6538
+    },
+    {
+      "feature": "Packet Length Mean",
+      "pearson_corr_is_attack": 0.6297,
+      "abs_corr": 0.6297
+    },
+    {
+      "feature": "Average Packet Size",
+      "pearson_corr_is_attack": 0.6297,
+      "abs_corr": 0.6297
+    },
+    {
+      "feature": "RST Flag Count",
+      "pearson_corr_is_attack": 0.5117,
+      "abs_corr": 0.5117
+    },
+    {
+      "feature": "Protocol",
+      "pearson_corr_is_attack": -0.4651,
+      "abs_corr": 0.4651
+    },
+    {
+      "feature": "Bwd Bulk Rate Avg",
+      "pearson_corr_is_attack": 0.4606,
+      "abs_corr": 0.4606
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "pearson_corr_is_attack": 0.4455,
+      "abs_corr": 0.4455
+    },
+    {
+      "feature": "SYN Flag Count",
+      "pearson_corr_is_attack": 0.392,
+      "abs_corr": 0.392
+    }
+  ],
+  "highly_collinear_pairs_ge_0_98": [
+    {
+      "feature_a": "Fwd Packet Length Mean",
+      "feature_b": "Fwd Segment Size Avg",
+      "abs_correlation": 1.0
+    },
+    {
+      "feature_a": "Bwd Packet Length Mean",
+      "feature_b": "Bwd Segment Size Avg",
+      "abs_correlation": 1.0
+    },
+    {
+      "feature_a": "Fwd URG Flags",
+      "feature_b": "URG Flag Count",
+      "abs_correlation": 1.0
+    },
+    {
+      "feature_a": "Packet Length Mean",
+      "feature_b": "Average Packet Size",
+      "abs_correlation": 1.0
+    },
+    {
+      "feature_a": "Total Bwd packets",
+      "feature_b": "ACK Flag Count",
+      "abs_correlation": 0.9998
+    },
+    {
+      "feature_a": "Total Fwd Packet",
+      "feature_b": "ACK Flag Count",
+      "abs_correlation": 0.9997
+    },
+    {
+      "feature_a": "Total Bwd packets",
+      "feature_b": "Bwd Header Length",
+      "abs_correlation": 0.9996
+    },
+    {
+      "feature_a": "Total Fwd Packet",
+      "feature_b": "Fwd Header Length",
+      "abs_correlation": 0.9995
+    },
+    {
+      "feature_a": "Flow Duration",
+      "feature_b": "Fwd IAT Total",
+      "abs_correlation": 0.9994
+    },
+    {
+      "feature_a": "Fwd Header Length",
+      "feature_b": "ACK Flag Count",
+      "abs_correlation": 0.9994
+    },
+    {
+      "feature_a": "Bwd Header Length",
+      "feature_b": "ACK Flag Count",
+      "abs_correlation": 0.9993
+    },
+    {
+      "feature_a": "Total Fwd Packet",
+      "feature_b": "Total Bwd packets",
+      "abs_correlation": 0.9991
+    },
+    {
+      "feature_a": "Total Bwd packets",
+      "feature_b": "Fwd Header Length",
+      "abs_correlation": 0.9989
+    },
+    {
+      "feature_a": "Fwd Header Length",
+      "feature_b": "Bwd Header Length",
+      "abs_correlation": 0.9989
+    },
+    {
+      "feature_a": "Total Fwd Packet",
+      "feature_b": "Bwd Header Length",
+      "abs_correlation": 0.9985
+    },
+    {
+      "feature_a": "Flow IAT Max",
+      "feature_b": "Idle Max",
+      "abs_correlation": 0.9984
+    },
+    {
+      "feature_a": "Flow IAT Max",
+      "feature_b": "Fwd IAT Max",
+      "abs_correlation": 0.9983
+    },
+    {
+      "feature_a": "Total Fwd Packet",
+      "feature_b": "Total Length of Bwd Packet",
+      "abs_correlation": 0.9971
+    },
+    {
+      "feature_a": "Fwd IAT Max",
+      "feature_b": "Idle Max",
+      "abs_correlation": 0.9967
+    },
+    {
+      "feature_a": "Total Length of Bwd Packet",
+      "feature_b": "Fwd Header Length",
+      "abs_correlation": 0.996
+    },
+    {
+      "feature_a": "Total Length of Bwd Packet",
+      "feature_b": "ACK Flag Count",
+      "abs_correlation": 0.9958
+    },
+    {
+      "feature_a": "Total Bwd packets",
+      "feature_b": "Total Length of Bwd Packet",
+      "abs_correlation": 0.9945
+    },
+    {
+      "feature_a": "Total Length of Bwd Packet",
+      "feature_b": "Bwd Header Length",
+      "abs_correlation": 0.9939
+    },
+    {
+      "feature_a": "Bwd Packet Length Max",
+      "feature_b": "Packet Length Max",
+      "abs_correlation": 0.9904
+    },
+    {
+      "feature_a": "Bwd PSH Flags",
+      "feature_b": "PSH Flag Count",
+      "abs_correlation": 0.9901
+    },
+    {
+      "feature_a": "Idle Mean",
+      "feature_b": "Idle Min",
+      "abs_correlation": 0.9899
+    },
+    {
+      "feature_a": "Packet Length Mean",
+      "feature_b": "Subflow Bwd Bytes",
+      "abs_correlation": 0.9884
+    },
+    {
+      "feature_a": "Average Packet Size",
+      "feature_b": "Subflow Bwd Bytes",
+      "abs_correlation": 0.9884
+    },
+    {
+      "feature_a": "Packet Length Max",
+      "feature_b": "Packet Length Std",
+      "abs_correlation": 0.9876
+    },
+    {
+      "feature_a": "Idle Mean",
+      "feature_b": "Idle Max",
+      "abs_correlation": 0.9873
+    },
+    {
+      "feature_a": "Flow IAT Max",
+      "feature_b": "Idle Mean",
+      "abs_correlation": 0.9857
+    },
+    {
+      "feature_a": "Flow Duration",
+      "feature_b": "Bwd IAT Total",
+      "abs_correlation": 0.9844
+    },
+    {
+      "feature_a": "Bwd Packet Length Max",
+      "feature_b": "Packet Length Std",
+      "abs_correlation": 0.9843
+    },
+    {
+      "feature_a": "Fwd IAT Max",
+      "feature_b": "Idle Mean",
+      "abs_correlation": 0.9841
+    },
+    {
+      "feature_a": "Fwd IAT Total",
+      "feature_b": "Bwd IAT Total",
+      "abs_correlation": 0.9838
+    },
+    {
+      "feature_a": "Bwd Packet Length Std",
+      "feature_b": "Packet Length Std",
+      "abs_correlation": 0.9832
+    },
+    {
+      "feature_a": "Bwd Packet Length Max",
+      "feature_b": "Bwd Packet Length Std",
+      "abs_correlation": 0.9829
+    },
+    {
+      "feature_a": "Fwd Packet Length Mean",
+      "feature_b": "Subflow Fwd Bytes",
+      "abs_correlation": 0.9803
+    },
+    {
+      "feature_a": "Fwd Segment Size Avg",
+      "feature_b": "Subflow Fwd Bytes",
+      "abs_correlation": 0.9803
+    }
+  ],
+  "generated_figures": [
+    "reports\\figures\\train_class_distribution.png",
+    "reports\\figures\\top_attack_correlations.png"
+  ]
+}
