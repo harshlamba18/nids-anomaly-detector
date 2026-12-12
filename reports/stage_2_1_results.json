@@ -1,0 +1,536 @@
+{
+  "stage": "2.1",
+  "versions": {
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "binary_val_results": [
+    {
+      "model": "Logistic Regression",
+      "pipeline": "Scaled (arcsinh + RobustScaler)",
+      "attack_precision": 0.8601,
+      "attack_recall": 0.9847,
+      "attack_f1": 0.9182,
+      "benign_fpr": 0.03928,
+      "pr_auc": 0.9521,
+      "roc_auc": 0.9899,
+      "train_seconds": 37.48,
+      "ms_per_1k_flows": 0.118
+    },
+    {
+      "model": "Decision Tree",
+      "pipeline": "Unscaled",
+      "attack_precision": 0.9008,
+      "attack_recall": 0.999,
+      "attack_f1": 0.9474,
+      "benign_fpr": 0.02697,
+      "pr_auc": 0.9883,
+      "roc_auc": 0.9981,
+      "train_seconds": 38.48,
+      "ms_per_1k_flows": 0.139
+    },
+    {
+      "model": "Random Forest",
+      "pipeline": "Unscaled",
+      "attack_precision": 0.9072,
+      "attack_recall": 0.9999,
+      "attack_f1": 0.9513,
+      "benign_fpr": 0.02509,
+      "pr_auc": 0.9995,
+      "roc_auc": 0.9999,
+      "train_seconds": 97.57,
+      "ms_per_1k_flows": 4.423
+    },
+    {
+      "model": "XGBoost",
+      "pipeline": "Unscaled",
+      "attack_precision": 0.9104,
+      "attack_recall": 1.0,
+      "attack_f1": 0.9531,
+      "benign_fpr": 0.02414,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "train_seconds": 10.16,
+      "ms_per_1k_flows": 2.088
+    }
+  ],
+  "multiclass_val_results": [
+    {
+      "exp_id": "E1",
+      "model": "Logistic Regression",
+      "pipeline": "Scaled (arcsinh + RobustScaler)",
+      "balancing": "None",
+      "split": "val",
+      "macro_f1": 0.8374,
+      "weighted_f1": 0.9788,
+      "attack_precision": 0.8953,
+      "attack_recall": 0.9989,
+      "attack_f1": 0.9442,
+      "benign_fpr": 0.02867,
+      "pr_auc": 0.9939,
+      "roc_auc": 0.9987,
+      "train_seconds": 81.39,
+      "ms_per_1k_flows": 0.338,
+      "notes": "Linear baseline",
+      "binary_confusion": {
+        "tn": 213772,
+        "fp": 6309,
+        "fn": 59,
+        "tp": 53923
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9997,
+          "recall": 0.9713,
+          "f1": 0.9853,
+          "support": 220081
+        },
+        "DoS": {
+          "precision": 0.9967,
+          "recall": 0.9986,
+          "f1": 0.9977,
+          "support": 25704
+        },
+        "DDoS": {
+          "precision": 0.9989,
+          "recall": 1.0,
+          "f1": 0.9994,
+          "support": 14268
+        },
+        "PortScan": {
+          "precision": 0.6762,
+          "recall": 1.0,
+          "f1": 0.8068,
+          "support": 12938
+        },
+        "Brute Force": {
+          "precision": 0.9943,
+          "recall": 1.0,
+          "f1": 0.9971,
+          "support": 1043
+        },
+        "Web Attack": {
+          "precision": 0.3846,
+          "recall": 0.1724,
+          "f1": 0.2381,
+          "support": 29
+        }
+      },
+      "per_raw_label": {
+        "DDoS": {
+          "support": 14268,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS GoldenEye": {
+          "support": 1135,
+          "binary_detection_recall": 0.9771,
+          "family_match_recall": 0.9771
+        },
+        "DoS Hulk": {
+          "support": 23770,
+          "binary_detection_recall": 0.9997,
+          "family_match_recall": 0.9997
+        },
+        "DoS Slowhttptest": {
+          "support": 260,
+          "binary_detection_recall": 0.9962,
+          "family_match_recall": 0.9962
+        },
+        "DoS slowloris": {
+          "support": 539,
+          "binary_detection_recall": 0.9981,
+          "family_match_recall": 0.9981
+        },
+        "FTP-Patator": {
+          "support": 596,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "PortScan": {
+          "support": 12938,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "SSH-Patator": {
+          "support": 447,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Brute Force": {
+          "support": 23,
+          "binary_detection_recall": 0.0435,
+          "family_match_recall": 0.0435
+        },
+        "Web Attack - Sql Injection": {
+          "support": 2,
+          "binary_detection_recall": 0.5,
+          "family_match_recall": 0.0
+        },
+        "Web Attack - XSS": {
+          "support": 4,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        }
+      }
+    },
+    {
+      "exp_id": "E1b",
+      "model": "Decision Tree",
+      "pipeline": "Unscaled",
+      "balancing": "Class weights",
+      "split": "val",
+      "macro_f1": 0.9241,
+      "weighted_f1": 0.981,
+      "attack_precision": 0.9051,
+      "attack_recall": 0.9999,
+      "attack_f1": 0.9501,
+      "benign_fpr": 0.02572,
+      "pr_auc": 0.9988,
+      "roc_auc": 0.9998,
+      "train_seconds": 35.19,
+      "ms_per_1k_flows": 0.127,
+      "notes": "Single-tree nonlinear baseline",
+      "binary_confusion": {
+        "tn": 214420,
+        "fp": 5661,
+        "fn": 8,
+        "tp": 53974
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9743,
+          "f1": 0.987,
+          "support": 220081
+        },
+        "DoS": {
+          "precision": 0.9989,
+          "recall": 0.9997,
+          "f1": 0.9993,
+          "support": 25704
+        },
+        "DDoS": {
+          "precision": 0.9999,
+          "recall": 1.0,
+          "f1": 0.9999,
+          "support": 14268
+        },
+        "PortScan": {
+          "precision": 0.6981,
+          "recall": 1.0,
+          "f1": 0.8222,
+          "support": 12938
+        },
+        "Brute Force": {
+          "precision": 0.9858,
+          "recall": 1.0,
+          "f1": 0.9929,
+          "support": 1043
+        },
+        "Web Attack": {
+          "precision": 0.5918,
+          "recall": 1.0,
+          "f1": 0.7436,
+          "support": 29
+        }
+      },
+      "per_raw_label": {
+        "DDoS": {
+          "support": 14268,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS GoldenEye": {
+          "support": 1135,
+          "binary_detection_recall": 0.9965,
+          "family_match_recall": 0.9965
+        },
+        "DoS Hulk": {
+          "support": 23770,
+          "binary_detection_recall": 0.9999,
+          "family_match_recall": 0.9999
+        },
+        "DoS Slowhttptest": {
+          "support": 260,
+          "binary_detection_recall": 0.9962,
+          "family_match_recall": 0.9962
+        },
+        "DoS slowloris": {
+          "support": 539,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "FTP-Patator": {
+          "support": 596,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "PortScan": {
+          "support": 12938,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "SSH-Patator": {
+          "support": 447,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Brute Force": {
+          "support": 23,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Sql Injection": {
+          "support": 2,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - XSS": {
+          "support": 4,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        }
+      }
+    },
+    {
+      "exp_id": "E2",
+      "model": "Random Forest",
+      "pipeline": "Unscaled",
+      "balancing": "Class weights",
+      "split": "val",
+      "macro_f1": 0.9598,
+      "weighted_f1": 0.9815,
+      "attack_precision": 0.9072,
+      "attack_recall": 0.9999,
+      "attack_f1": 0.9513,
+      "benign_fpr": 0.02508,
+      "pr_auc": 0.9991,
+      "roc_auc": 0.9998,
+      "train_seconds": 100.1,
+      "ms_per_1k_flows": 5.063,
+      "notes": "Strong nonlinear jump",
+      "binary_confusion": {
+        "tn": 214562,
+        "fp": 5519,
+        "fn": 6,
+        "tp": 53976
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9749,
+          "f1": 0.9873,
+          "support": 220081
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 0.9998,
+          "f1": 0.9999,
+          "support": 25704
+        },
+        "DDoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14268
+        },
+        "PortScan": {
+          "precision": 0.701,
+          "recall": 1.0,
+          "f1": 0.8242,
+          "support": 12938
+        },
+        "Brute Force": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1043
+        },
+        "Web Attack": {
+          "precision": 0.9643,
+          "recall": 0.931,
+          "f1": 0.9474,
+          "support": 29
+        }
+      },
+      "per_raw_label": {
+        "DDoS": {
+          "support": 14268,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS GoldenEye": {
+          "support": 1135,
+          "binary_detection_recall": 0.9982,
+          "family_match_recall": 0.9982
+        },
+        "DoS Hulk": {
+          "support": 23770,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS Slowhttptest": {
+          "support": 260,
+          "binary_detection_recall": 0.9962,
+          "family_match_recall": 0.9962
+        },
+        "DoS slowloris": {
+          "support": 539,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "FTP-Patator": {
+          "support": 596,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "PortScan": {
+          "support": 12938,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "SSH-Patator": {
+          "support": 447,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Brute Force": {
+          "support": 23,
+          "binary_detection_recall": 0.913,
+          "family_match_recall": 0.913
+        },
+        "Web Attack - Sql Injection": {
+          "support": 2,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - XSS": {
+          "support": 4,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        }
+      }
+    },
+    {
+      "exp_id": "E3",
+      "model": "XGBoost",
+      "pipeline": "Unscaled",
+      "balancing": "Class weights",
+      "split": "val",
+      "macro_f1": 0.9688,
+      "weighted_f1": 0.9816,
+      "attack_precision": 0.908,
+      "attack_recall": 1.0,
+      "attack_f1": 0.9518,
+      "benign_fpr": 0.02486,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "train_seconds": 32.42,
+      "ms_per_1k_flows": 2.822,
+      "notes": "Compare speed and rare recall",
+      "binary_confusion": {
+        "tn": 214610,
+        "fp": 5471,
+        "fn": 2,
+        "tp": 53980
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9751,
+          "f1": 0.9874,
+          "support": 220081
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 0.9999,
+          "f1": 1.0,
+          "support": 25704
+        },
+        "DDoS": {
+          "precision": 0.9999,
+          "recall": 1.0,
+          "f1": 0.9999,
+          "support": 14268
+        },
+        "PortScan": {
+          "precision": 0.7029,
+          "recall": 1.0,
+          "f1": 0.8255,
+          "support": 12938
+        },
+        "Brute Force": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1043
+        },
+        "Web Attack": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 29
+        }
+      },
+      "per_raw_label": {
+        "DDoS": {
+          "support": 14268,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS GoldenEye": {
+          "support": 1135,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS Hulk": {
+          "support": 23770,
+          "binary_detection_recall": 0.9999,
+          "family_match_recall": 0.9999
+        },
+        "DoS Slowhttptest": {
+          "support": 260,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "DoS slowloris": {
+          "support": 539,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "FTP-Patator": {
+          "support": 596,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "PortScan": {
+          "support": 12938,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "SSH-Patator": {
+          "support": 447,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Brute Force": {
+          "support": 23,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - Sql Injection": {
+          "support": 2,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        },
+        "Web Attack - XSS": {
+          "support": 4,
+          "binary_detection_recall": 1.0,
+          "family_match_recall": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Exp ID,Model,Pipeline,Balancing Strategy,Split,Macro-F1,Attack Recall,Attack Precision,Benign FPR,PR-AUC,Train Seconds,ms per 1k Flows,Notes
+E1,Logistic Regression,Scaled (arcsinh + RobustScaler),None,val,0.8374,0.9989,0.8953,0.02867,0.9939,81.39,0.338,Linear baseline
+E1b,Decision Tree,Unscaled,Class weights,val,0.9241,0.9999,0.9051,0.02572,0.9988,35.19,0.127,Single-tree nonlinear baseline
+E2,Random Forest,Unscaled,Class weights,val,0.9598,0.9999,0.9072,0.02508,0.9991,100.1,5.063,Strong nonlinear jump
+E3,XGBoost,Unscaled,Class weights,val,0.9688,1.0,0.908,0.02486,1.0,32.42,2.822,Compare speed and rare recall
