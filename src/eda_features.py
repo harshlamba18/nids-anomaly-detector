@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import Any
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -12,6 +13,17 @@ SPLIT_SUMMARY_PATH = Path("reports/split_summary.json")
 EDA_SUMMARY_PATH = Path("reports/eda_summary.json")
 FIGURES_DIR = Path("reports/figures")
 
+DRIFT_CHECK_FEATURES = [
+    "Flow Duration",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Dst Port",
+    "SYN Flag Count",
+    "ACK Flag Count",
+]
+
 
 def load_feature_columns() -> list[str]:
     with SPLIT_SUMMARY_PATH.open("r", encoding="utf-8") as f:
@@ -19,8 +31,8 @@ def load_feature_columns() -> list[str]:
     return list(summary["feature_columns"])
 
 
-def compute_scale_and_skew_stats(df: pd.DataFrame, feature_cols: list[str]) -> list[dict]:
-    records: list[dict] = []
+def compute_scale_and_skew_stats(df: pd.DataFrame, feature_cols: list[str]) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
     for col in feature_cols:
         arr = df[col].to_numpy(dtype=np.float64)
         q25 = float(np.percentile(arr, 25))
@@ -48,9 +60,9 @@ def compute_scale_and_skew_stats(df: pd.DataFrame, feature_cols: list[str]) -> l
     return records
 
 
-def compute_target_correlations(df: pd.DataFrame, feature_cols: list[str]) -> list[dict]:
+def compute_target_correlations(df: pd.DataFrame, feature_cols: list[str]) -> list[dict[str, Any]]:
     target = df["is_attack"].to_numpy(dtype=np.float64)
-    results: list[dict] = []
+    results: list[dict[str, Any]] = []
     for col in feature_cols:
         arr = df[col].to_numpy(dtype=np.float64)
         if float(np.std(arr)) == 0.0:
@@ -74,11 +86,11 @@ def find_collinear_pairs(
     df: pd.DataFrame,
     feature_cols: list[str],
     threshold: float = 0.98,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     corr_df = df[feature_cols].astype(np.float64).corr().abs()
     corr_arr = corr_df.to_numpy(dtype=np.float64)
     cols = [str(c) for c in corr_df.columns]
-    pairs: list[dict] = []
+    pairs: list[dict[str, Any]] = []
     for i in range(len(cols)):
         for j in range(i + 1, len(cols)):
             val = float(corr_arr[i, j])
@@ -92,6 +104,50 @@ def find_collinear_pairs(
                 )
     pairs.sort(key=lambda item: item["abs_correlation"], reverse=True)
     return pairs
+
+
+def compute_cross_day_benign_check(
+    df: pd.DataFrame,
+    feature_cols: list[str],
+) -> dict[str, Any]:
+    benign_df = df.loc[df["attack_family"] == "BENIGN"]
+    check_cols = [col for col in DRIFT_CHECK_FEATURES if col in feature_cols]
+
+    per_day_counts = {
+        str(day): int(count)
+        for day, count in benign_df["capture_day"].value_counts().items()
+    }
+
+    per_day_medians: dict[str, dict[str, float]] = {}
+    for day_name, group in benign_df.groupby("capture_day", sort=False):
+        day_stats: dict[str, float] = {}
+        for col in check_cols:
+            arr = group[col].to_numpy(dtype=np.float64)
+            day_stats[col] = round(float(np.median(arr)), 4)
+        per_day_medians[str(day_name)] = day_stats
+
+    friday_mask = benign_df["capture_day"] == "Friday"
+    friday_vs_mon_thu: dict[str, dict[str, float]] = {}
+    for col in check_cols:
+        fri_arr = benign_df.loc[friday_mask, col].to_numpy(dtype=np.float64)
+        other_arr = benign_df.loc[~friday_mask, col].to_numpy(dtype=np.float64)
+        fri_med = float(np.median(fri_arr))
+        other_med = float(np.median(other_arr))
+        other_iqr = float(np.percentile(other_arr, 75) - np.percentile(other_arr, 25))
+        scaled_shift = abs(fri_med - other_med) / other_iqr if other_iqr > 0.0 else 0.0
+        friday_vs_mon_thu[col] = {
+            "friday_median": round(fri_med, 4),
+            "mon_thu_median": round(other_med, 4),
+            "mon_thu_iqr": round(other_iqr, 4),
+            "iqr_scaled_shift": round(scaled_shift, 4),
+        }
+
+    return {
+        "note": "Friday BENIGN flows are present in train, val, and test splits so Bot zero-day testing measures unseen attack behavior rather than an unseen capture day.",
+        "per_day_train_benign_counts": per_day_counts,
+        "per_day_feature_medians": per_day_medians,
+        "friday_vs_mon_thu_comparison": friday_vs_mon_thu,
+    }
 
 
 def save_class_distribution_plot(df: pd.DataFrame, out_path: Path) -> None:
@@ -117,8 +173,9 @@ def save_class_distribution_plot(df: pd.DataFrame, out_path: Path) -> None:
     plt.tight_layout()
     fig.savefig(out_path, dpi=160)
     plt.close(fig)
-    
-def save_top_correlations_plot(corr_records: list[dict], out_path: Path, top_n: int = 15) -> None:
+
+
+def save_top_correlations_plot(corr_records: list[dict[str, Any]], out_path: Path, top_n: int = 15) -> None:
     top_items = corr_records[:top_n][::-1]
     labels = [item["feature"] for item in top_items]
     values = [item["pearson_corr_is_attack"] for item in top_items]
@@ -146,6 +203,7 @@ def main() -> None:
     scale_skew = compute_scale_and_skew_stats(train_df, feature_cols)
     target_corrs = compute_target_correlations(train_df, feature_cols)
     collinear_pairs = find_collinear_pairs(train_df, feature_cols, threshold=0.98)
+    cross_day_benign = compute_cross_day_benign_check(train_df, feature_cols)
 
     class_dist_plot = FIGURES_DIR / "train_class_distribution.png"
     corr_plot = FIGURES_DIR / "top_attack_correlations.png"
@@ -159,28 +217,23 @@ def main() -> None:
         "top_10_most_skewed_features": scale_skew[:10],
         "top_15_attack_correlated_features": target_corrs[:15],
         "highly_collinear_pairs_ge_0_98": collinear_pairs,
+        "cross_day_benign_check": cross_day_benign,
         "generated_figures": [str(class_dist_plot), str(corr_plot)],
     }
 
     with EDA_SUMMARY_PATH.open("w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    print("\nTop 10 Features Correlated with Attack Traffic (Train Only):")
-    for item in target_corrs[:10]:
-        print(f"  {item['feature']:<30} r = {item['pearson_corr_is_attack']:+.4f}")
-
-    print("\nTop 5 Most Skewed Features (Why RobustScaler Is Needed for Linear Models):")
-    for item in scale_skew[:5]:
+    print("\nCross-Day BENIGN Distribution Check (Train Split — Friday vs. Mon-Thu):")
+    for col, stats in cross_day_benign["friday_vs_mon_thu_comparison"].items():
         print(
-            f"  {item['feature']:<30} skew={item['skewness']:>10.2f} | "
-            f"median={item['median']:>10.2f} | max={item['max']:>14.2f}"
+            f"  {col:<24} Fri={stats['friday_median']:>10.2f} | "
+            f"Mon-Thu={stats['mon_thu_median']:>10.2f} | "
+            f"IQR-shift={stats['iqr_scaled_shift']:.3f}"
         )
 
     print(f"\nHighly Collinear Feature Pairs (|r| >= 0.98): {len(collinear_pairs)} pairs found")
-    for pair in collinear_pairs[:8]:
-        print(f"  {pair['feature_a']}  <-->  {pair['feature_b']}  (|r| = {pair['abs_correlation']})")
-
-    print(f"\nSaved EDA report: {EDA_SUMMARY_PATH}")
+    print(f"Saved EDA report: {EDA_SUMMARY_PATH}")
     print(f"Saved charts: {class_dist_plot}, {corr_plot}")
 
 

@@ -1,0 +1,169 @@
+{
+  "computed_on_split": "train.parquet",
+  "correlation_threshold": 0.98,
+  "initial_feature_count": 78,
+  "selected_feature_count": 58,
+  "dropped_feature_count": 20,
+  "selected_features": [
+    "Dst Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Length of Fwd Packet",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Min",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Packet Length Min",
+    "Packet Length Mean",
+    "Packet Length Variance",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "CWR Flag Count",
+    "ECE Flag Count",
+    "Down/Up Ratio",
+    "Fwd Bytes/Bulk Avg",
+    "Fwd Packet/Bulk Avg",
+    "Fwd Bulk Rate Avg",
+    "Bwd Bytes/Bulk Avg",
+    "Bwd Packet/Bulk Avg",
+    "Bwd Bulk Rate Avg",
+    "Subflow Fwd Packets",
+    "Subflow Bwd Packets",
+    "FWD Init Win Bytes",
+    "Bwd Init Win Bytes",
+    "Fwd Act Data Pkts",
+    "Fwd Seg Size Min",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Std",
+    "Idle Min"
+  ],
+  "dropped_features": [
+    {
+      "dropped_feature": "Fwd IAT Total",
+      "correlated_with": "Flow Duration",
+      "abs_correlation": 0.9994
+    },
+    {
+      "dropped_feature": "Bwd IAT Total",
+      "correlated_with": "Flow Duration",
+      "abs_correlation": 0.9844
+    },
+    {
+      "dropped_feature": "Total Bwd packets",
+      "correlated_with": "Total Fwd Packet",
+      "abs_correlation": 0.9991
+    },
+    {
+      "dropped_feature": "Total Length of Bwd Packet",
+      "correlated_with": "Total Fwd Packet",
+      "abs_correlation": 0.9971
+    },
+    {
+      "dropped_feature": "Fwd Header Length",
+      "correlated_with": "Total Fwd Packet",
+      "abs_correlation": 0.9995
+    },
+    {
+      "dropped_feature": "Bwd Header Length",
+      "correlated_with": "Total Fwd Packet",
+      "abs_correlation": 0.9985
+    },
+    {
+      "dropped_feature": "ACK Flag Count",
+      "correlated_with": "Total Fwd Packet",
+      "abs_correlation": 0.9997
+    },
+    {
+      "dropped_feature": "Fwd Segment Size Avg",
+      "correlated_with": "Fwd Packet Length Mean",
+      "abs_correlation": 1.0
+    },
+    {
+      "dropped_feature": "Subflow Fwd Bytes",
+      "correlated_with": "Fwd Packet Length Mean",
+      "abs_correlation": 0.9803
+    },
+    {
+      "dropped_feature": "Bwd Packet Length Std",
+      "correlated_with": "Bwd Packet Length Max",
+      "abs_correlation": 0.9829
+    },
+    {
+      "dropped_feature": "Packet Length Max",
+      "correlated_with": "Bwd Packet Length Max",
+      "abs_correlation": 0.9904
+    },
+    {
+      "dropped_feature": "Packet Length Std",
+      "correlated_with": "Bwd Packet Length Max",
+      "abs_correlation": 0.9843
+    },
+    {
+      "dropped_feature": "Bwd Segment Size Avg",
+      "correlated_with": "Bwd Packet Length Mean",
+      "abs_correlation": 1.0
+    },
+    {
+      "dropped_feature": "Fwd IAT Max",
+      "correlated_with": "Flow IAT Max",
+      "abs_correlation": 0.9983
+    },
+    {
+      "dropped_feature": "Idle Mean",
+      "correlated_with": "Flow IAT Max",
+      "abs_correlation": 0.9857
+    },
+    {
+      "dropped_feature": "Idle Max",
+      "correlated_with": "Flow IAT Max",
+      "abs_correlation": 0.9984
+    },
+    {
+      "dropped_feature": "PSH Flag Count",
+      "correlated_with": "Bwd PSH Flags",
+      "abs_correlation": 0.9901
+    },
+    {
+      "dropped_feature": "URG Flag Count",
+      "correlated_with": "Fwd URG Flags",
+      "abs_correlation": 1.0
+    },
+    {
+      "dropped_feature": "Average Packet Size",
+      "correlated_with": "Packet Length Mean",
+      "abs_correlation": 1.0
+    },
+    {
+      "dropped_feature": "Subflow Bwd Bytes",
+      "correlated_with": "Packet Length Mean",
+      "abs_correlation": 0.9884
+    }
+  ]
+}

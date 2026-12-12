@@ -61,7 +61,7 @@ def inspect_time_windows(data_dir: Path, has_attempted_category: bool) -> None:
 
         df = pd.read_csv(csv_path, usecols=usecols, low_memory=False, encoding="latin-1")
         raw_sample = df["Timestamp"].dropna().iloc[0]
-        parsed_ts = pd.to_datetime(df["Timestamp"], format="mixed", errors="coerce")
+        parsed_ts = pd.to_datetime(df["Timestamp"], format="%d/%m/%Y %I:%M:%S %p", errors="coerce")
         invalid_ts = int(parsed_ts.isna().sum())
         df["parsed_ts"] = parsed_ts
 

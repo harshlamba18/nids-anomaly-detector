@@ -368,6 +368,118 @@
       "abs_correlation": 0.9803
     }
   ],
+  "cross_day_benign_check": {
+    "note": "Friday BENIGN flows are present in train, val, and test splits so Bot zero-day testing measures unseen attack behavior rather than an unseen capture day.",
+    "per_day_train_benign_counts": {
+      "Monday": 245464,
+      "Thursday": 206294,
+      "Tuesday": 202972,
+      "Wednesday": 197740,
+      "Friday": 174573
+    },
+    "per_day_feature_medians": {
+      "Monday": {
+        "Flow Duration": 102552.5,
+        "Flow Bytes/s": 4726.5781,
+        "Flow Packets/s": 57.6482,
+        "Packet Length Mean": 84.5,
+        "Bwd Packet Length Mean": 118.0,
+        "Dst Port": 53.0,
+        "SYN Flag Count": 0.0,
+        "ACK Flag Count": 0.0
+      },
+      "Tuesday": {
+        "Flow Duration": 92393.5,
+        "Flow Bytes/s": 4152.8508,
+        "Flow Packets/s": 49.4569,
+        "Packet Length Mean": 81.5,
+        "Bwd Packet Length Mean": 115.5,
+        "Dst Port": 53.0,
+        "SYN Flag Count": 0.0,
+        "ACK Flag Count": 0.0
+      },
+      "Wednesday": {
+        "Flow Duration": 89260.0,
+        "Flow Bytes/s": 3751.6672,
+        "Flow Packets/s": 41.6348,
+        "Packet Length Mean": 83.5,
+        "Bwd Packet Length Mean": 121.625,
+        "Dst Port": 53.0,
+        "SYN Flag Count": 0.0,
+        "ACK Flag Count": 0.0
+      },
+      "Thursday": {
+        "Flow Duration": 75211.5,
+        "Flow Bytes/s": 2888.7605,
+        "Flow Packets/s": 53.7765,
+        "Packet Length Mean": 79.0,
+        "Bwd Packet Length Mean": 113.0,
+        "Dst Port": 53.0,
+        "SYN Flag Count": 0.0,
+        "ACK Flag Count": 0.0
+      },
+      "Friday": {
+        "Flow Duration": 87795.0,
+        "Flow Bytes/s": 3793.553,
+        "Flow Packets/s": 42.0477,
+        "Packet Length Mean": 84.25,
+        "Bwd Packet Length Mean": 122.0,
+        "Dst Port": 53.0,
+        "SYN Flag Count": 0.0,
+        "ACK Flag Count": 0.0
+      }
+    },
+    "friday_vs_mon_thu_comparison": {
+      "Flow Duration": {
+        "friday_median": 87795.0,
+        "mon_thu_median": 91076.5,
+        "mon_thu_iqr": 5604137.75,
+        "iqr_scaled_shift": 0.0006
+      },
+      "Flow Bytes/s": {
+        "friday_median": 3793.553,
+        "mon_thu_median": 3922.7273,
+        "mon_thu_iqr": 13185.6532,
+        "iqr_scaled_shift": 0.0098
+      },
+      "Flow Packets/s": {
+        "friday_median": 42.0477,
+        "mon_thu_median": 50.4276,
+        "mon_thu_iqr": 151.7611,
+        "iqr_scaled_shift": 0.0552
+      },
+      "Packet Length Mean": {
+        "friday_median": 84.25,
+        "mon_thu_median": 82.0,
+        "mon_thu_iqr": 88.8795,
+        "iqr_scaled_shift": 0.0253
+      },
+      "Bwd Packet Length Mean": {
+        "friday_median": 122.0,
+        "mon_thu_median": 117.0,
+        "mon_thu_iqr": 151.2222,
+        "iqr_scaled_shift": 0.0331
+      },
+      "Dst Port": {
+        "friday_median": 53.0,
+        "mon_thu_median": 53.0,
+        "mon_thu_iqr": 390.0,
+        "iqr_scaled_shift": 0.0
+      },
+      "SYN Flag Count": {
+        "friday_median": 0.0,
+        "mon_thu_median": 0.0,
+        "mon_thu_iqr": 2.0,
+        "iqr_scaled_shift": 0.0
+      },
+      "ACK Flag Count": {
+        "friday_median": 0.0,
+        "mon_thu_median": 0.0,
+        "mon_thu_iqr": 17.0,
+        "iqr_scaled_shift": 0.0
+      }
+    }
+  },
   "generated_figures": [
     "reports\\figures\\train_class_distribution.png",
     "reports\\figures\\top_attack_correlations.png"
