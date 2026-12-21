@@ -1,0 +1,28 @@
+{
+  "winner_exp_id": "E3",
+  "model_file": "models/xgb_brain1_final.json",
+  "preprocessor_file": "models/tree_preprocessor.joblib",
+  "balancing_strategy": "Class weights",
+  "smote_train_strategy": {
+    "Brute Force": 25000,
+    "Web Attack": 10000
+  },
+  "tuned_on_split": "val.parquet",
+  "target_max_fpr": 0.005,
+  "attack_probability_threshold": 0.999465,
+  "known_classes": [
+    "BENIGN",
+    "DoS",
+    "DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack"
+  ],
+  "val_metrics_at_threshold": {
+    "macro_f1": 0.9996,
+    "attack_recall": 0.9986,
+    "attack_precision": 0.9996,
+    "benign_fpr": 0.0001,
+    "pr_auc": 1.0
+  }
+}

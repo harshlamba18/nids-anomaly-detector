@@ -1,5 +1,8 @@
 Exp ID,Model,Pipeline,Balancing Strategy,Split,Macro-F1,Attack Recall,Attack Precision,Benign FPR,PR-AUC,Train Seconds,ms per 1k Flows,Notes
-E1,Logistic Regression,Scaled (arcsinh + RobustScaler),None,val,0.8374,0.9989,0.8953,0.02867,0.9939,81.39,0.338,Linear baseline
+E1,Logistic Regression,Scaled (arcsinh + RobustScaler),,val,0.8374,0.9989,0.8953,0.02867,0.9939,81.39,0.338,Linear baseline
 E1b,Decision Tree,Unscaled,Class weights,val,0.9241,0.9999,0.9051,0.02572,0.9988,35.19,0.127,Single-tree nonlinear baseline
 E2,Random Forest,Unscaled,Class weights,val,0.9598,0.9999,0.9072,0.02508,0.9991,100.1,5.063,Strong nonlinear jump
-E3,XGBoost,Unscaled,Class weights,val,0.9688,1.0,0.908,0.02486,1.0,32.42,2.822,Compare speed and rare recall
+E3a,XGBoost,Unscaled,,val,0.9796,1.0,0.9415,0.01525,1.0,28.33,11.978,No class balancing baseline
+E3,XGBoost,Unscaled,Class weights,val,0.9688,1.0,0.908,0.02486,1.0,28.19,11.96,Balanced sample weights
+E4,XGBoost,Unscaled,SMOTE (Train only),val,0.9767,1.0,0.9414,0.01526,1.0,31.48,12.246,"Targeted SMOTE (Brute Force->25k, Web Attack->10k)"
+E3_best,XGBoost (E3 tuned),Unscaled,Class weights,val,0.9996,0.9986,0.9996,0.0001,1.0,28.19,11.96,Tuned attack threshold=0.99947 (FPR<=0.5% on val)
