@@ -14,3 +14,4 @@ E5e,IsolationForest,Unscaled,BENIGN-only (Unsupervised),val,,0.0138,0.4452,0.004
 E5f,IsolationForest,Scaled (arcsinh + StandardScaler),BENIGN-only (Unsupervised),val,,0.0002,0.0129,0.00347,0.4623,5.74,31.066,"arcsinh+StandardScaler | n_estimators=300, max_samples=4096 | FPR<=0.5% | ROC-AUC=0.8742"
 E5g,PCA_ReconError,Scaled (arcsinh + StandardScaler),BENIGN-only (Unsupervised),val,,0.0015,0.1068,0.003,0.461,0.17,0.991,arcsinh+StandardScaler | n_components=20 | FPR<=0.5% | ROC-AUC=0.8704
 E5h,MiniBatchKMeans_Dist,Scaled (arcsinh + StandardScaler),BENIGN-only (Unsupervised),val,,0.0078,0.388,0.003,0.6569,1.73,1.355,arcsinh+StandardScaler | n_clusters=64 | FPR<=0.5% | ROC-AUC=0.9295
+E6_hybrid,Hybrid (E3 + E5h),Dual (Unscaled + StandardScaled),Class weights + BENIGN-only,val,0.9996,0.9991,0.9875,0.00311,1.0,,11.369,"Hybrid Strict (CRIT+HIGH) | tau_b1=0.99947, tau_b2=9.1913 | Test Macro-F1=0.9388"

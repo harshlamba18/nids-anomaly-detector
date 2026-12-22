@@ -1,0 +1,2 @@
+Exp ID,Model,Pipeline,Balancing Strategy,Split,Macro-F1,Attack Recall,Attack Precision,Benign FPR,PR-AUC,Train Seconds,ms per 1k Flows,Notes
+E6_hybrid,Hybrid (E3 + E5h),Dual (Unscaled + StandardScaled),Class weights + BENIGN-only,val,0.9996,0.9991,0.9875,0.00311,1.0,,11.369,"Hybrid Strict (CRIT+HIGH) | tau_b1=0.99947, tau_b2=9.1913 | Test Macro-F1=0.9388"

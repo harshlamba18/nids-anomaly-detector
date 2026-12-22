@@ -1,0 +1,8 @@
+split,system,macro_f1,attack_recall,attack_precision,benign_fpr,fp,fn,ms_per_1k_flows
+val,Brain1_Only,0.999564,0.998574,0.999574,0.000105,23,77,6.9481
+val,Hybrid_Strict,0.999564,0.999092,0.987476,0.003108,684,49,11.3692
+test,Brain1_Only,0.938764,0.899068,0.999979,5e-06,1,5449,6.6672
+test,Hybrid_Strict,0.938764,0.899531,0.991264,0.001945,428,5424,11.0214
+zero_day_test,Brain1_Only,,0.0,0.0,5e-06,1,781,6.1915
+zero_day_test,Hybrid_Strict,,0.028169,0.048889,0.001945,428,759,10.2626
+zero_day_test,Hybrid_With_Watchlist,,0.034571,0.017035,0.007079,1558,754,10.2626
