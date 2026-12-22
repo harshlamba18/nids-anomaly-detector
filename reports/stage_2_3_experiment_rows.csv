@@ -1,0 +1,9 @@
+exp_id,model,pipeline,balancing,macro_f1,attack_recall,attack_precision,benign_fpr,pr_auc,roc_auc,train_sec,ms_per_1k_flows,notes
+E5a,IsolationForest,Unscaled,BENIGN-only (Unsupervised),,0.00854,0.410873,0.003003,0.441925,0.862105,1.306,7.9076,"n_estimators=200, max_samples=256 | FPR<=0.5%"
+E5b,IsolationForest,Scaled,BENIGN-only (Unsupervised),,0.0,0.0,5e-06,0.383493,0.804451,1.343,11.8077,"n_estimators=200, max_samples=256 | FPR<=0.5%"
+E5c,IsolationForest,Scaled,BENIGN-only (Unsupervised),,0.0,0.0,0.0,0.394033,0.83418,2.704,25.6788,"n_estimators=300, max_samples=1024 | FPR<=0.5%"
+E5d,IsolationForest,Scaled,BENIGN-only (Unsupervised),,0.000315,0.018805,0.00403,0.45983,0.873299,5.822,30.8932,"n_estimators=300, max_samples=4096 | FPR<=0.5%"
+E5e,IsolationForest,Unscaled,BENIGN-only (Unsupervised),,0.013782,0.445242,0.004212,0.605856,0.928828,5.708,19.9006,"n_estimators=300, max_samples=4096 | FPR<=0.5%"
+E5f,IsolationForest,StandardScaled,BENIGN-only (Unsupervised),,0.000185,0.012937,0.003467,0.462301,0.874153,5.744,31.0657,"arcsinh+StandardScaler | n_estimators=300, max_samples=4096 | FPR<=0.5%"
+E5g,PCA_ReconError,StandardScaled,BENIGN-only (Unsupervised),,0.001463,0.106757,0.003003,0.461024,0.870391,0.169,0.9908,arcsinh+StandardScaler | n_components=20 | FPR<=0.5%
+E5h,MiniBatchKMeans_Dist,StandardScaled,BENIGN-only (Unsupervised),,0.007762,0.387963,0.003003,0.656895,0.929488,1.73,1.3551,arcsinh+StandardScaler | n_clusters=64 | FPR<=0.5%

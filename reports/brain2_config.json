@@ -1,0 +1,14 @@
+{
+  "winner_exp_id": "E5h",
+  "model_name": "MiniBatchKMeans_Dist",
+  "detector_type": "kmeans_min_distance",
+  "model_file": "models/brain2_final.joblib",
+  "preprocessor_file": "models/brain2_preprocessor.joblib",
+  "pipeline_type": "StandardScaled",
+  "anomaly_threshold_strict_0_5pct_fpr": 9.19133,
+  "anomaly_threshold_watchlist_1_0pct_fpr": 7.685606,
+  "val_pr_auc": 0.656895,
+  "val_roc_auc": 0.929488,
+  "val_recall_at_0_5pct_fpr": 0.007762,
+  "val_recall_at_1_0pct_fpr": 0.012764
+}
