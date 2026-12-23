@@ -1,0 +1,426 @@
+{
+  "stage": "3.1",
+  "brain1_exp_id": "E3",
+  "brain2_exp_id": "E5h",
+  "n_features": 58,
+  "brain1_global_top5_per_family": {
+    "DoS": [
+      {
+        "feature": "Bwd Init Win Bytes",
+        "mean_abs_shap": 3.32
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "mean_abs_shap": 1.8498
+      },
+      {
+        "feature": "FIN Flag Count",
+        "mean_abs_shap": 0.5644
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "mean_abs_shap": 0.5556
+      },
+      {
+        "feature": "Packet Length Variance",
+        "mean_abs_shap": 0.4224
+      }
+    ],
+    "DDoS": [
+      {
+        "feature": "Bwd Packet Length Max",
+        "mean_abs_shap": 2.6003
+      },
+      {
+        "feature": "Total Length of Fwd Packet",
+        "mean_abs_shap": 1.9785
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "mean_abs_shap": 0.8353
+      },
+      {
+        "feature": "Fwd Seg Size Min",
+        "mean_abs_shap": 0.6392
+      },
+      {
+        "feature": "Packet Length Variance",
+        "mean_abs_shap": 0.539
+      }
+    ],
+    "PortScan": [
+      {
+        "feature": "Total Length of Fwd Packet",
+        "mean_abs_shap": 2.6253
+      },
+      {
+        "feature": "Bwd Packets/s",
+        "mean_abs_shap": 0.8542
+      },
+      {
+        "feature": "Flow IAT Min",
+        "mean_abs_shap": 0.5496
+      },
+      {
+        "feature": "Fwd Packet Length Max",
+        "mean_abs_shap": 0.4511
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "mean_abs_shap": 0.4351
+      }
+    ],
+    "Brute Force": [
+      {
+        "feature": "Dst Port",
+        "mean_abs_shap": 4.2156
+      },
+      {
+        "feature": "Down/Up Ratio",
+        "mean_abs_shap": 0.8703
+      },
+      {
+        "feature": "Bwd IAT Mean",
+        "mean_abs_shap": 0.4928
+      },
+      {
+        "feature": "Fwd Seg Size Min",
+        "mean_abs_shap": 0.2825
+      },
+      {
+        "feature": "Bwd IAT Max",
+        "mean_abs_shap": 0.2473
+      }
+    ],
+    "Web Attack": [
+      {
+        "feature": "Fwd Packet Length Std",
+        "mean_abs_shap": 2.1799
+      },
+      {
+        "feature": "Fwd Packet Length Max",
+        "mean_abs_shap": 1.135
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "mean_abs_shap": 0.6562
+      },
+      {
+        "feature": "Bwd IAT Max",
+        "mean_abs_shap": 0.6307
+      },
+      {
+        "feature": "Fwd IAT Min",
+        "mean_abs_shap": 0.6054
+      }
+    ]
+  },
+  "portscan_tp_vs_fn_forensics": [
+    {
+      "feature": "Fwd Seg Size Min",
+      "tp_mean_shap": 1.4704,
+      "fn_mean_shap": -0.1298,
+      "delta_tp_minus_fn": 1.6002,
+      "tp_median_raw": 40.0,
+      "fn_median_raw": 24.0
+    },
+    {
+      "feature": "FWD Init Win Bytes",
+      "tp_mean_shap": 0.254,
+      "fn_mean_shap": -0.0783,
+      "delta_tp_minus_fn": 0.3323,
+      "tp_median_raw": 29200.0,
+      "fn_median_raw": 1024.0
+    },
+    {
+      "feature": "Flow IAT Min",
+      "tp_mean_shap": 0.3794,
+      "fn_mean_shap": 0.1353,
+      "delta_tp_minus_fn": 0.2441,
+      "tp_median_raw": 64.0,
+      "fn_median_raw": 40.0
+    },
+    {
+      "feature": "Total Length of Fwd Packet",
+      "tp_mean_shap": 2.0757,
+      "fn_mean_shap": 1.849,
+      "delta_tp_minus_fn": 0.2267,
+      "tp_median_raw": 0.0,
+      "fn_median_raw": 0.0
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "tp_mean_shap": 0.317,
+      "fn_mean_shap": 0.0965,
+      "delta_tp_minus_fn": 0.2205,
+      "tp_median_raw": 64.0,
+      "fn_median_raw": 41.0
+    },
+    {
+      "feature": "Dst Port",
+      "tp_mean_shap": -0.0143,
+      "fn_mean_shap": -0.0971,
+      "delta_tp_minus_fn": 0.0828,
+      "tp_median_raw": 2967.5,
+      "fn_median_raw": 3784.0
+    },
+    {
+      "feature": "Flow Packets/s",
+      "tp_mean_shap": 0.0643,
+      "fn_mean_shap": -0.002,
+      "delta_tp_minus_fn": 0.0663,
+      "tp_median_raw": 31250.0,
+      "fn_median_raw": 48780.4883
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "tp_mean_shap": 0.0752,
+      "fn_mean_shap": 0.0162,
+      "delta_tp_minus_fn": 0.059,
+      "tp_median_raw": 15625.0,
+      "fn_median_raw": 24390.2441
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "tp_mean_shap": 0.3435,
+      "fn_mean_shap": 0.3037,
+      "delta_tp_minus_fn": 0.0398,
+      "tp_median_raw": 0.0,
+      "fn_median_raw": 0.0
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "tp_mean_shap": -0.019,
+      "fn_mean_shap": 0.008,
+      "delta_tp_minus_fn": -0.027,
+      "tp_median_raw": 15625.0,
+      "fn_median_raw": 24390.2441
+    }
+  ],
+  "brain2_zeroday_attribution": {
+    "Heartbleed": {
+      "caught_strict_count": 10,
+      "mean_distance": 10.939,
+      "top_drivers": [
+        {
+          "feature": "Fwd Seg Size Min",
+          "mean_pct_distance_sq": 37.32,
+          "mean_z_deviation": -6.662,
+          "direction": "LOW"
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "mean_pct_distance_sq": 12.92,
+          "mean_z_deviation": 3.932,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "mean_pct_distance_sq": 7.38,
+          "mean_z_deviation": 2.944,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "mean_pct_distance_sq": 6.7,
+          "mean_z_deviation": 2.806,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "mean_pct_distance_sq": 6.65,
+          "mean_z_deviation": 2.805,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "mean_pct_distance_sq": 5.23,
+          "mean_z_deviation": -2.452,
+          "direction": "LOW"
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "mean_pct_distance_sq": 3.93,
+          "mean_z_deviation": -2.158,
+          "direction": "LOW"
+        },
+        {
+          "feature": "SYN Flag Count",
+          "mean_pct_distance_sq": 3.69,
+          "mean_z_deviation": -2.079,
+          "direction": "LOW"
+        },
+        {
+          "feature": "FIN Flag Count",
+          "mean_pct_distance_sq": 3.49,
+          "mean_z_deviation": -2.016,
+          "direction": "LOW"
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "mean_pct_distance_sq": 3.27,
+          "mean_z_deviation": -1.95,
+          "direction": "LOW"
+        }
+      ]
+    },
+    "Infiltration": {
+      "caught_strict_count": 12,
+      "mean_distance": 15.4052,
+      "top_drivers": [
+        {
+          "feature": "Fwd Packet/Bulk Avg",
+          "mean_pct_distance_sq": 27.72,
+          "mean_z_deviation": 7.597,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "mean_pct_distance_sq": 12.24,
+          "mean_z_deviation": 5.375,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "mean_pct_distance_sq": 10.87,
+          "mean_z_deviation": 4.752,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "mean_pct_distance_sq": 8.53,
+          "mean_z_deviation": -3.25,
+          "direction": "LOW"
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "mean_pct_distance_sq": 7.05,
+          "mean_z_deviation": 3.844,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_pct_distance_sq": 3.87,
+          "mean_z_deviation": -2.294,
+          "direction": "LOW"
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_pct_distance_sq": 3.87,
+          "mean_z_deviation": -2.002,
+          "direction": "LOW"
+        },
+        {
+          "feature": "Fwd Bytes/Bulk Avg",
+          "mean_pct_distance_sq": 2.58,
+          "mean_z_deviation": 2.42,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "mean_pct_distance_sq": 2.31,
+          "mean_z_deviation": 2.286,
+          "direction": "HIGH"
+        },
+        {
+          "feature": "SYN Flag Count",
+          "mean_pct_distance_sq": 1.54,
+          "mean_z_deviation": -1.619,
+          "direction": "LOW"
+        }
+      ]
+    }
+  },
+  "sample_alert_cards": {
+    "critical_known_dos": {
+      "severity": "CRITICAL",
+      "verdict": "DoS",
+      "brain1_attack_score": 0.999999,
+      "brain2_distance": 3.57959,
+      "explanation": {
+        "method": "TreeSHAP (Brain 1)",
+        "base_log_odds": 0.0,
+        "top_reasons": [
+          {
+            "feature": "Bwd Init Win Bytes",
+            "shap_log_odds": 3.1852,
+            "raw_value": 235.0,
+            "effect": "PUSHES_ATTACK"
+          },
+          {
+            "feature": "FIN Flag Count",
+            "shap_log_odds": 1.7177,
+            "raw_value": 1.0,
+            "effect": "PUSHES_ATTACK"
+          },
+          {
+            "feature": "Bwd IAT Std",
+            "shap_log_odds": 1.3603,
+            "raw_value": 3206996.0,
+            "effect": "PUSHES_ATTACK"
+          },
+          {
+            "feature": "Bwd IAT Max",
+            "shap_log_odds": 1.0691,
+            "raw_value": 6539779.0,
+            "effect": "PUSHES_ATTACK"
+          },
+          {
+            "feature": "Flow Bytes/s",
+            "shap_log_odds": -0.9996,
+            "raw_value": 1040.8126,
+            "effect": "PUSHES_BENIGN"
+          }
+        ]
+      }
+    },
+    "high_zeroday_heartbleed": {
+      "severity": "HIGH",
+      "verdict": "ANOMALY_SUSPECTED",
+      "brain1_attack_score": 0.001493,
+      "brain2_distance": 11.152569,
+      "explanation": {
+        "method": "Exact Centroid Distance Attribution (Brain 2)",
+        "nearest_benign_cluster": 43,
+        "strict_threshold_ratio": 1.213,
+        "top_reasons": [
+          {
+            "feature": "Fwd Seg Size Min",
+            "pct_of_distance_sq": 36.06,
+            "z_deviation": -6.697,
+            "direction": "LOW",
+            "raw_value": 0.0
+          },
+          {
+            "feature": "Total Fwd Packet",
+            "pct_of_distance_sq": 12.97,
+            "z_deviation": 4.016,
+            "direction": "HIGH",
+            "raw_value": 2791.0
+          },
+          {
+            "feature": "Fwd Act Data Pkts",
+            "pct_of_distance_sq": 8.51,
+            "z_deviation": 3.254,
+            "direction": "HIGH",
+            "raw_value": 120.0
+          },
+          {
+            "feature": "Bwd PSH Flags",
+            "pct_of_distance_sq": 7.74,
+            "z_deviation": 3.104,
+            "direction": "HIGH",
+            "raw_value": 172.0
+          },
+          {
+            "feature": "Fwd PSH Flags",
+            "pct_of_distance_sq": 7.72,
+            "z_deviation": 3.1,
+            "direction": "HIGH",
+            "raw_value": 120.0
+          }
+        ]
+      }
+    }
+  }
+}
