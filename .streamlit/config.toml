@@ -1,0 +1,16 @@
+[theme]
+base = "dark"
+primaryColor = "#608BFF"
+backgroundColor = "#0A0F19"
+secondaryBackgroundColor = "#141D2C"
+textColor = "#EDF2FB"
+borderColor = "#29364B"
+showWidgetBorder = true
+baseRadius = "0.55rem"
+
+[theme.sidebar]
+backgroundColor = "#101724"
+secondaryBackgroundColor = "#182234"
+
+[server]
+headless = true
