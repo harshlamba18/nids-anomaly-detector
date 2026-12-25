@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -11,11 +10,22 @@ from src.engine import HybridNIDSEngine
 from src.explainer import AlertExplainer
 
 
+PRESET_ZD_SAMPLE = "Zero-Day Hunt Sample (4,243 flows)"
+PRESET_KNOWN_SAMPLE = "Known Attacks Sample (5,000 flows)"
+PRESET_ZD_FULL = "Full zero_day_test.parquet (220,865 flows)"
+PRESET_KNOWN_FULL = "Full test.parquet (274,071 flows)"
+
+_DATA_DIR = DEFAULT_REPO_ROOT / "data" / "processed"
+_DEMO_DIR = DEFAULT_REPO_ROOT / "data" / "demo"
+_HAS_FULL_DATA = (
+    (_DATA_DIR / "zero_day_test.parquet").exists()
+    and (_DATA_DIR / "test.parquet").exists()
+)
+
 PRESET_OPTIONS: tuple[str, ...] = (
-    "Zero-Day Hunt Sample (4,243 flows)",
-    "Known Attacks Sample (5,000 flows)",
-    "Full zero_day_test.parquet (220,865 flows)",
-    "Full test.parquet (274,071 flows)",
+    (PRESET_ZD_SAMPLE, PRESET_KNOWN_SAMPLE, PRESET_ZD_FULL, PRESET_KNOWN_FULL)
+    if _HAS_FULL_DATA
+    else (PRESET_ZD_SAMPLE, PRESET_KNOWN_SAMPLE)
 )
 
 
@@ -43,10 +53,11 @@ def _sample_group(df: pd.DataFrame, col: str, value: str, max_n: int, seed: int)
 
 @st.cache_data
 def load_preset_dataset(preset_name: str) -> pd.DataFrame:
-    data_dir = DEFAULT_REPO_ROOT / "data" / "processed"
-
-    if preset_name == PRESET_OPTIONS[0]:
-        df = pd.read_parquet(data_dir / "zero_day_test.parquet")
+    if preset_name == PRESET_ZD_SAMPLE:
+        demo_path = _DEMO_DIR / "zero_day_sample.parquet"
+        if demo_path.exists():
+            return pd.read_parquet(demo_path).reset_index(drop=True)
+        df = pd.read_parquet(_DATA_DIR / "zero_day_test.parquet")
         parts = [
             _sample_group(df, "raw_label", "Heartbleed", 11, 42),
             _sample_group(df, "raw_label", "Infiltration", 32, 42),
@@ -55,8 +66,11 @@ def load_preset_dataset(preset_name: str) -> pd.DataFrame:
         ]
         return pd.concat(parts, ignore_index=True)
 
-    if preset_name == PRESET_OPTIONS[1]:
-        df = pd.read_parquet(data_dir / "test.parquet")
+    if preset_name == PRESET_KNOWN_SAMPLE:
+        demo_path = _DEMO_DIR / "known_attacks_sample.parquet"
+        if demo_path.exists():
+            return pd.read_parquet(demo_path).reset_index(drop=True)
+        df = pd.read_parquet(_DATA_DIR / "test.parquet")
         targets = {
             "BENIGN": 3000,
             "DoS": 700,
@@ -71,11 +85,11 @@ def load_preset_dataset(preset_name: str) -> pd.DataFrame:
         ]
         return pd.concat(parts, ignore_index=True)
 
-    if preset_name == PRESET_OPTIONS[2]:
-        return pd.read_parquet(data_dir / "zero_day_test.parquet").reset_index(drop=True)
+    if preset_name == PRESET_ZD_FULL:
+        return pd.read_parquet(_DATA_DIR / "zero_day_test.parquet").reset_index(drop=True)
 
-    if preset_name == PRESET_OPTIONS[3]:
-        return pd.read_parquet(data_dir / "test.parquet").reset_index(drop=True)
+    if preset_name == PRESET_KNOWN_FULL:
+        return pd.read_parquet(_DATA_DIR / "test.parquet").reset_index(drop=True)
 
     raise ValueError(f"Unknown preset: {preset_name}")
 
@@ -91,10 +105,14 @@ def load_uploaded_file(uploaded_file: Any) -> pd.DataFrame:
 
 @st.cache_data
 def load_curated_lab_samples() -> dict[str, dict[str, Any]]:
+    demo_lab = _DEMO_DIR / "curated_lab_samples.json"
+    if demo_lab.exists():
+        with demo_lab.open("r", encoding="utf-8") as f:
+            return json.load(f)
+
     engine, _ = load_nids_services()
-    data_dir = DEFAULT_REPO_ROOT / "data" / "processed"
-    test_df = pd.read_parquet(data_dir / "test.parquet").reset_index(drop=True)
-    zd_df = pd.read_parquet(data_dir / "zero_day_test.parquet").reset_index(drop=True)
+    test_df = pd.read_parquet(_DATA_DIR / "test.parquet").reset_index(drop=True)
+    zd_df = pd.read_parquet(_DATA_DIR / "zero_day_test.parquet").reset_index(drop=True)
     feat_cols = list(engine.config.feature_names)
 
     def row_to_feature_dict(row: pd.Series) -> dict[str, Any]:
